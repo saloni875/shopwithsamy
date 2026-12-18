@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import api from "../api";
 
-const WHATSAPP_NUMBER = "916392772210";
+const WHATSAPP_NUMBER = "918789088068";
 
 function Checkout() {
     const navigate = useNavigate();
