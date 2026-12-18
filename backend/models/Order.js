@@ -105,6 +105,20 @@ const orderSchema = new mongoose.Schema(
             min: 0,
         },
 
+        deliveryMethod: {
+            type: String,
+            enum: ["standard", "speed"],
+            required: true,
+            default: "standard",
+        },
+
+        shippingCharge: {
+            type: Number,
+            required: true,
+            min: 0,
+            default: 76,
+        },
+
         paymentMethod: {
             type: String,
             enum: ["upi_manual"],

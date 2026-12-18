@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { Mail, MessageCircle, Clock } from "lucide-react";
+import { Mail, MessageCircle, Clock, MapPin } from "lucide-react";
+
+const CONTACT_EMAIL = "saumaya07890@gmail.com";
+const WHATSAPP_NUMBER = "918789088068";
 
 function Contact() {
     const [formData, setFormData] = useState({
@@ -31,6 +34,13 @@ function Contact() {
         });
     };
 
+    const handleWhatsApp = () => {
+        const message = "Hello ShopWithSamy! I need some assistance.";
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        window.open(url, "_blank", "noopener,noreferrer");
+    };
+
     return (
         <div className="w-full bg-white min-h-screen">
 
@@ -52,7 +62,6 @@ function Contact() {
 
             {/* Contact Content */}
             <section className="max-w-6xl mx-auto px-5 py-14">
-
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
 
                     {/* Contact Information */}
@@ -73,6 +82,7 @@ function Contact() {
 
                         <div className="mt-9 space-y-6">
 
+                            {/* Email */}
                             <div className="flex items-start gap-4">
                                 <div className="bg-pink-100 p-3 rounded-xl">
                                     <Mail className="text-pink-600" />
@@ -80,25 +90,53 @@ function Contact() {
 
                                 <div>
                                     <h3 className="font-bold">Email Us</h3>
-                                    <p className="text-gray-500 text-sm mt-1">
-                                        support@shopwithsamy.com
-                                    </p>
+                                    <a
+                                        href={`mailto:${CONTACT_EMAIL}`}
+                                        className="text-gray-500 text-sm mt-1 hover:text-pink-600 break-all"
+                                    >
+                                        {CONTACT_EMAIL}
+                                    </a>
                                 </div>
                             </div>
 
+                            {/* WhatsApp */}
                             <div className="flex items-start gap-4">
                                 <div className="bg-pink-100 p-3 rounded-xl">
                                     <MessageCircle className="text-pink-600" />
                                 </div>
 
                                 <div>
-                                    <h3 className="font-bold">Customer Support</h3>
+                                    <h3 className="font-bold">WhatsApp Support</h3>
                                     <p className="text-gray-500 text-sm mt-1">
                                         Have questions? Send us a message.
+                                    </p>
+
+                                    <button
+                                        onClick={handleWhatsApp}
+                                        className="text-pink-600 text-sm font-semibold mt-2 hover:underline"
+                                    >
+                                        Chat with us →
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Address */}
+                            <div className="flex items-start gap-4">
+                                <div className="bg-pink-100 p-3 rounded-xl">
+                                    <MapPin className="text-pink-600" />
+                                </div>
+
+                                <div>
+                                    <h3 className="font-bold">Our Address</h3>
+                                    <p className="text-gray-500 text-sm mt-1 leading-relaxed">
+                                        Sri Krishna Nagar,<br />
+                                        Patna, Bihar – 800001,<br />
+                                        India
                                     </p>
                                 </div>
                             </div>
 
+                            {/* Support Hours */}
                             <div className="flex items-start gap-4">
                                 <div className="bg-pink-100 p-3 rounded-xl">
                                     <Clock className="text-pink-600" />
@@ -111,19 +149,6 @@ function Contact() {
                                     </p>
                                 </div>
                             </div>
-
-                            {/* <div className="flex items-start gap-4">
-                                <div className="bg-pink-100 p-3 rounded-xl">
-                                    <Instagram className="text-pink-600" />
-                                </div>
-
-                                <div>
-                                    <h3 className="font-bold">Follow Us</h3>
-                                    <p className="text-gray-500 text-sm mt-1">
-                                        Find us on Instagram for new collections.
-                                    </p>
-                                </div>
-                            </div> */}
 
                         </div>
                     </div>
@@ -213,7 +238,6 @@ function Contact() {
                             </button>
 
                         </form>
-
                     </div>
 
                 </div>

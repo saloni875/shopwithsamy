@@ -29,6 +29,8 @@ function Checkout() {
     });
 
     const [deliveryMethod, setDeliveryMethod] = useState("standard");
+
+    
     useEffect(() => {
         if (buyNow && buyNowItem) {
             setItems([
@@ -68,17 +70,26 @@ function Checkout() {
         });
     };
 
-   const getProductPrice = (item) => {
-    return Number(
-        item.product?.sellingPrice ??
-        item.product?.price ??
-        0
-    );
-};
+    const getProductPrice = (item) => {
+        return Number(
+            item.product?.sellingPrice ??
+            item.product?.price ??
+            0
+        );
+    };
 
     const subtotal = items.reduce((total, item) => {
         return total + getProductPrice(item) * item.quantity;
     }, 0);
+
+    const shippingCharges = {
+        standard: 76,
+        speed: 90,
+    };
+
+    const shipping = shippingCharges[deliveryMethod];
+    
+    const grandTotal = subtotal + shipping;
 
     const getShippingAddress = () => ({
         fullName: formData.fullName.trim(),
@@ -105,7 +116,7 @@ function Checkout() {
 
         try {
             const orderData = {
-                shippingAddress: getShippingAddress(),
+                shippingAddress: getShippingAddress(),deliveryMethod,
             };
 
             if (buyNow) {
@@ -156,6 +167,8 @@ ORDER DETAILS
 ${productDetails}
 
 Product Total: ₹${subtotal.toFixed(2)}
+Shipping: ₹${shipping.toFixed(2)}
+Grand Total: ₹${grandTotal.toFixed(2)}
 
 DELIVERY INFORMATION
 Name: ${address.fullName}
@@ -397,7 +410,7 @@ Please confirm my order.`;
                                 <div>
                                     <p className="font-semibold">Standard Shipping</p>
                                     <p className="text-sm text-gray-500">
-                                        Regular delivery
+                                        Regular delivery - ₹{shippingCharges.standard.toFixed(2)}
                                     </p>
                                 </div>
                             </label>
@@ -414,7 +427,7 @@ Please confirm my order.`;
                                 <div>
                                     <p className="font-semibold">Speed Post</p>
                                     <p className="text-sm text-gray-500">
-                                        Faster delivery
+                                        Faster delivery - ₹{shippingCharges.speed.toFixed(2)}
                                     </p>
                                 </div>
                             </label>
@@ -485,13 +498,13 @@ Please confirm my order.`;
 
                         <div className="flex justify-between">
                             <span>Shipping</span>
-                            <span>₹0.00</span>
+                            <span>₹{shipping.toFixed(2)}</span>
                         </div>
 
                         <div className="border-t pt-3 flex justify-between text-lg font-bold">
                             <span>Total</span>
                             <span className="text-pink-500">
-                                ₹{subtotal.toFixed(2)}
+                                ₹{grandTotal.toFixed(2)}
                             </span>
                         </div>
                     </div>

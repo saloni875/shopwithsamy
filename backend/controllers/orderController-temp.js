@@ -7,7 +7,14 @@ import mongoose from "mongoose";
 // CREATE ORDER
 export const createOrder = async (req, res) => {
   try {
-    const { shippingAddress, buyNow } = req.body;
+    const { shippingAddress, buyNow , deliveryMethod = "standard"} = req.body;
+    if (!["standard", "speed"].includes(deliveryMethod)) {
+    return res.status(400).json({
+        message: "Invalid delivery method",
+    });
+}
+
+const shippingCharge = deliveryMethod === "standard" ? 76 : 90;
 
     // Validate shipping address
     const requiredFields = [
@@ -119,6 +126,8 @@ export const createOrder = async (req, res) => {
       totalAmount += price * item.quantity;
     }
 
+    totalAmount += shippingCharge;
+
     // Generate order number
     const orderNumber = `SS-${Date.now()}`;
 
@@ -129,9 +138,12 @@ export const createOrder = async (req, res) => {
       items: orderItems,
       shippingAddress,
       totalAmount,
+      deliveryMethod,
+      shippingCharge,
       paymentMethod: "upi_manual",
       paymentStatus: "pending",
       status: "pending",
+      
     });
 
     // Clear cart ONLY for normal cart checkout
